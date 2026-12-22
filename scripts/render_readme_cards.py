@@ -316,7 +316,7 @@ REPO_W, REPO_H = 880 / 3 - 8, 176
 REPOS = [
     ("memoratum", "Self-hosted context infrastructure for AI agents: temporal knowledge graphs and hybrid retrieval.", "Python", TECH),
     ("Kiln", "Fine-tune, serve and chat with open models on consumer hardware. One tool, one config.", "Python", STUDIO),
-    ("opencode-v2-skills", "OpenCode skills for design, docs, animation, 3D and Python desktop GUIs.", "Python", LEARN),
+    ("impact_engine", "Static analysis that maps function dependencies via Git to see what a commit affects.", "Python", LEARN),
 ]
 
 
