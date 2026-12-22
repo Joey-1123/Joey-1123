@@ -26,6 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 DATA = os.path.join(ROOT, "data", "contributions.json")
 PROFILE = os.path.join(ROOT, "data", "profile.json")
+QUOTES = os.path.join(ROOT, "data", "quotes.json")
 OUT = os.path.join(ROOT, "cards")
 FONTS = os.path.join(ROOT, "fonts")
 PORTRAIT = os.path.join(ROOT, "joey-ascii.svg")
@@ -414,6 +415,33 @@ def heatmap(data):
                              f'Contribution graph: {data["total_contributions"]:,} contributions in the last year'))
 
 
+# ---- 6 · daily quote ------------------------------------------------------------
+def quote_card(quote):
+    h = 236
+    lines = wrap(quote["text"], 52)[:3]
+    start_y = 132 - (len(lines) - 1) * 15
+    quote_svg = "".join(
+        f'<text class="r" {d(0.3 + i * 0.12)} x="118" y="{start_y + i * 34}" font-family="{SERIF}" '
+        f'font-style="italic" font-size="29" fill="{INK}">{escape(line)}</text>'
+        for i, line in enumerate(lines)
+    )
+    body = f"""
+<rect width="{W}" height="{h}" rx="14" fill="{PAPER}"/>
+<g class="f" {d(0)}>
+  <rect class="live" x="48" y="40" width="8" height="8" rx="2" fill="{TECH}"/>
+  <text x="66" y="48" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">WORDS TO LIVE BY</text>
+</g>
+<text class="f" {d(0.15)} x="38" y="172" font-family="{SERIF}" font-size="150" fill="{TECH}">"</text>
+{quote_svg}
+<g class="f" {d(1.0)}>
+  <line x1="118" y1="204" x2="146" y2="204" stroke="{TECH}" stroke-width="2"/>
+  <text x="156" y="209" font-family="{MONO}" font-size="13" fill="{MUTED}">{escape(quote["author"])}</text>
+</g>
+"""
+    write("quote.svg", svg(W, h, body, ["serif", "serif-i", "mono"],
+                           f'Quote: {quote["text"]} - {quote["author"]}'))
+
+
 def join_names(names):
     if len(names) <= 1:
         return "".join(names)
@@ -442,3 +470,8 @@ if __name__ == "__main__":
     section_title("What I'm", "coding", "dark")
     section_title("What I'm", "coding", "light")
     heatmap(data)
+    with open(QUOTES, encoding="utf-8") as f:
+        quotes = json.load(f)
+    if quotes:
+        day = datetime.datetime.now(datetime.timezone.utc).date().toordinal()
+        quote_card(quotes[day % len(quotes)])
