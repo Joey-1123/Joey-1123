@@ -1,0 +1,47 @@
+{
+  "username": "Joey-1123",
+  "generated_at": "2026-12-22T13:29:26Z",
+  "profile": {
+    "name": "Shubham Panchal (Joey)",
+    "bio": "\"ASTs, agents, and foolish ambitions.\"",
+    "blog": "https://joeypanchal.dev/",
+    "company": "Student At ATSS College , Chinchwad",
+    "location": "INDIA",
+    "followers": 5,
+    "public_repos": 29
+  },
+  "hero": {
+    "hello": "Shubham",
+    "name": "Panchal",
+    "role": "BACKEND & AI ENGINEER",
+    "tagline": [
+      "\"ASTs, agents, and foolish ambitions.\""
+    ],
+    "site": "joeypanchal.dev"
+  },
+  "build_count": 13,
+  "ship_count": 29,
+  "repos": [
+    {
+      "name": "memoratum",
+      "description": "Self-hosted context infrastructure for AI agents - temporal knowledge graphs, hybrid retrieval, and a Supermemory-compatible API in a single SQLite file.",
+      "language": "Python",
+      "stars": 0,
+      "url": "https://github.com/Joey-1123/memoratum"
+    },
+    {
+      "name": "Kiln",
+      "description": "Fine-tune, serve, and chat with open models on consumer hardware - one tool, one config.",
+      "language": "Python",
+      "stars": 0,
+      "url": "https://github.com/Joey-1123/Kiln"
+    },
+    {
+      "name": "impact_engine",
+      "description": "Impact Analyzer is a powerful static analysis tool designed to prevent regressions and unseen bugs. By analyzing your codebase, it tracks how functions depend on each other, detects changes via Git, and maps out exactly what will be affected by your latest commit",
+      "language": "Python",
+      "stars": 1,
+      "url": "https://github.com/Joey-1123/impact_engine"
+    }
+  ]
+}

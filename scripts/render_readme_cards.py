@@ -10,9 +10,10 @@ Every card is a standalone SVG shown through <img>, so it can only use what GitH
 allows there: inline CSS animations, SMIL and fonts embedded as data URIs (no JS,
 no external requests). Fonts are subset WOFFs in fonts/ (SIL OFL).
 
-Live numbers come from data/contributions.json (fetch_contributions.py).
+Live numbers come from data/contributions.json (fetch_contributions.py) and
+data/profile.json (fetch_profile.py: hero text, BUILD/SHIP counts, repo cards).
 
-Run by .github/workflows/update-profile-art.yml after fetch_contributions.py.
+Run by .github/workflows/update-profile-art.yml after both fetch scripts.
 """
 import base64
 import datetime
@@ -24,18 +25,10 @@ from html import escape
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 DATA = os.path.join(ROOT, "data", "contributions.json")
+PROFILE = os.path.join(ROOT, "data", "profile.json")
 OUT = os.path.join(ROOT, "cards")
 FONTS = os.path.join(ROOT, "fonts")
 PORTRAIT = os.path.join(ROOT, "joey-ascii.svg")
-OWNER = "Joey-1123"
-
-# ---- hand-set numbers (from github.com/Joey-1123) ---------------------------
-HELLO = "Shubham"
-NAME = "Panchal"
-ROLE = "BACKEND & AI ENGINEER"
-TAGLINE = ["Backend and AI engineering for production systems,", "automation, and developer tools."]
-SITE = "joeypanchal.dev"
-SITE_URL = "https://joeypanchal.dev"
 
 # ---- brand tokens -----------------------------------------------------------
 PAPER = "#f3f3f1"
@@ -154,8 +147,14 @@ def text_lines(x, y, lines, lh, attrs):
 
 
 # ---- 1 · hero -----------------------------------------------------------------
-def hero():
+def hero(profile):
     h = 420
+    hero_data = profile["hero"]
+    hello = hero_data["hello"]
+    name = hero_data["name"]
+    role = hero_data["role"]
+    tagline = hero_data["tagline"][:2]
+    site = hero_data["site"]
     src = open(PORTRAIT).read()
     rows = re.findall(r'<text xml:space="preserve"[^>]*\by="([\d.]+)"[^>]*>(.*?)</text>', src, re.S)
     portrait = []
@@ -180,23 +179,23 @@ def hero():
 <rect width="{W}" height="{h}" rx="14" fill="{PAPER}"/>
 <g class="f" {d(0)}>
   <rect class="live" x="48" y="49" width="8" height="8" rx="2" fill="{TECH}"/>
-  <text x="66" y="57" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">{escape(ROLE)}</text>
+  <text x="66" y="57" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">{escape(role)}</text>
 </g>
-<text class="r" {d(0.15)} x="44" y="190" font-family="{SERIF}" font-size="116" letter-spacing="-2.5" fill="{INK}">{escape(HELLO)}</text>
-<text class="r" {d(0.3)} x="44" y="290" font-family="{SERIF}" font-style="italic" font-size="116" letter-spacing="-2.5" fill="url(#shine)">{escape(NAME)}</text>
+<text class="r" {d(0.15)} x="44" y="190" font-family="{SERIF}" font-size="116" letter-spacing="-2.5" fill="{INK}">{escape(hello)}</text>
+<text class="r" {d(0.3)} x="44" y="290" font-family="{SERIF}" font-style="italic" font-size="116" letter-spacing="-2.5" fill="url(#shine)">{escape(name)}</text>
 <g class="r" {d(0.55)}>
-  {text_lines(48, 338, TAGLINE, 27, f'font-family="{SANS}" font-size="18" fill="{INK_SOFT}"')}
+  {text_lines(48, 338, tagline, 27, f'font-family="{SANS}" font-size="18" fill="{INK_SOFT}"')}
 </g>
 <g class="f" {d(0.8)}>
-  <text x="48" y="396" font-family="{MONO}" font-size="13" fill="{INK}">{escape(SITE)}</text>
-  <text class="nu" x="{48 + len(SITE) * 7.8 + 4:.0f}" y="396" font-family="{MONO}" font-size="13" fill="{TECH}">&#8599;</text>
+  <text x="48" y="396" font-family="{MONO}" font-size="13" fill="{INK}">{escape(site)}</text>
+  <text class="nu" x="{48 + len(site) * 7.8 + 4:.0f}" y="396" font-family="{MONO}" font-size="13" fill="{TECH}">&#8599;</text>
 </g>
 <g transform="translate(520 46) scale({s}) translate(-20 -37)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
   {''.join(portrait)}
 </g>
 """
     write("hero.svg", svg(W, h, body, ["serif", "serif-i", "sans", "mono"],
-                          f"{HELLO} {NAME}. {ROLE}. {' '.join(TAGLINE)}"))
+                          f"{hello} {name}. {role}. {' '.join(tagline)}"))
 
 
 # ---- 2 · world tiles ----------------------------------------------------------
@@ -313,14 +312,30 @@ def activity(data):
 
 # ---- 4 · repo cards -----------------------------------------------------------
 REPO_W, REPO_H = 880 / 3 - 8, 176
-REPOS = [
-    ("memoratum", "Self-hosted context infrastructure for AI agents: temporal knowledge graphs and hybrid retrieval.", "Python", TECH),
-    ("Kiln", "Fine-tune, serve and chat with open models on consumer hardware. One tool, one config.", "Python", STUDIO),
-    ("impact_engine", "Static analysis that maps function dependencies via Git to see what a commit affects.", "Python", LEARN),
-]
+REPO_COLORS = [TECH, STUDIO, LEARN]
 
 
-def repo_card(i, name, desc, lang, color, stars):
+def fit_desc(desc, max_lines=3, width=34):
+    """Wrap a repo description, truncating with an ellipsis so it never overflows the card."""
+    desc = " ".join((desc or "").split()) or "No description yet."
+    lines = wrap(desc, width)
+    if len(lines) <= max_lines:
+        return lines
+    kept = lines[:max_lines]
+    last = kept[-1]
+    if len(last) + 1 > width:
+        if " " in last:
+            last = last[: last.rfind(" ")]
+        last = last[: width - 1]
+    kept[-1] = last.rstrip(" ,.;:-") + "…"
+    return kept
+
+
+def repo_card(i, repo, color):
+    name = repo["name"]
+    desc = repo["description"]
+    lang = repo["language"]
+    stars = repo.get("stars") or 0
     delay = 4.6 + i * 0.12
     meta = f"{lang}  ·  ★ {stars}" if stars else lang
     body = f"""
@@ -328,12 +343,12 @@ def repo_card(i, name, desc, lang, color, stars):
 <g class="r" {d(delay)}>
   <rect x="24" y="30" width="8" height="8" rx="2" fill="{color}"/>
   <text x="40" y="39" font-family="{SANS}" font-weight="600" font-size="18" fill="{INK}">{escape(name)}</text>
-  {text_lines(24, 72, wrap(desc, 34), 21, f'font-family="{SANS}" font-size="14" fill="{INK_SOFT}"')}
+  {text_lines(24, 72, fit_desc(desc), 21, f'font-family="{SANS}" font-size="14" fill="{INK_SOFT}"')}
   <text x="24" y="{REPO_H - 24}" font-family="{MONO}" font-size="12" fill="{MUTED}">{escape(meta)}</text>
 </g>
 """
-    write(f"repo-{name}.svg", svg(REPO_W, REPO_H, body, ["sans", "sans-b", "mono"], f"{name}: {desc}",
-                                  left=4 * i, right=8 - 4 * i))
+    write(f"repo-{name}.svg", svg(REPO_W, REPO_H, body, ["sans", "sans-b", "mono"],
+                                  f"{name}: {desc}", left=4 * i, right=8 - 4 * i))
 
 
 def section_title(text, italic, theme):
@@ -399,33 +414,31 @@ def heatmap(data):
                              f'Contribution graph: {data["total_contributions"]:,} contributions in the last year'))
 
 
-def repo_stars():
-    stars = {}
-    try:
-        import requests
-
-        for name, *_ in REPOS:
-            r = requests.get(f"https://api.github.com/repos/{OWNER}/{name}", timeout=10)
-            if r.ok:
-                stars[name] = r.json().get("stargazers_count", 0)
-    except Exception as e:  # offline: keep going without stars
-        print(f"stars unavailable: {e}")
-    return stars
+def join_names(names):
+    if len(names) <= 1:
+        return "".join(names)
+    if len(names) == 2:
+        return f"{names[0]} and {names[1]}"
+    return f"{', '.join(names[:-1])} and {names[-1]}"
 
 
 if __name__ == "__main__":
-    data = json.load(open(DATA))
-    hero()
-    tile("build", "BUILD", TECH, "#ffffff", "13", "projects",
-         "Open-source tools and agents: memoratum, Kiln and RingForge.", 3.1, 0)
+    with open(DATA, encoding="utf-8") as f:
+        data = json.load(f)
+    with open(PROFILE, encoding="utf-8") as f:
+        profile = json.load(f)
+
+    hero(profile)
+    repo_names = [r["name"] for r in profile["repos"]]
+    tile("build", "BUILD", TECH, "#ffffff", str(profile["build_count"]), "projects",
+         f"Tools and agents: {join_names(repo_names)}.", 3.1, 0)
     tile("streak", "STREAK", STUDIO, "#ffffff", str(data["current_streak"]["length"]), "days",
          "Current contribution streak on GitHub, updated daily.", 3.35, 1)
-    tile("ship", "SHIP", LEARN, INK, "29", "repos",
+    tile("ship", "SHIP", LEARN, INK, str(profile["ship_count"]), "repos",
          "Public repositories on GitHub, from tools to experiments.", 3.6, 2)
     activity(data)
-    stars = repo_stars()
-    for i, (name, desc, lang, color) in enumerate(REPOS):
-        repo_card(i, name, desc, lang, color, stars.get(name))
+    for i, repo in enumerate(profile["repos"]):
+        repo_card(i, repo, REPO_COLORS[i % len(REPO_COLORS)])
     section_title("What I'm", "coding", "dark")
     section_title("What I'm", "coding", "light")
     heatmap(data)
