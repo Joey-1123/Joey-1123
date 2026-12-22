@@ -3,7 +3,7 @@
 Render the profile README's cards as animated SVGs into cards/.
 
 Style copied from Avi Vashishta's profile (github.com/AVIVASHISHTA29/AVIVASHISHTA29):
-"Three Worlds" (paper, ink, and one colour per world: BUILD blue, STARS red, SHIP yellow;
+"Three Worlds" (paper, ink, and one colour per world: BUILD blue, STREAK red, SHIP yellow;
 Instrument Serif, Geist, Geist Mono).
 
 Every card is a standalone SVG shown through <img>, so it can only use what GitHub
@@ -418,8 +418,8 @@ if __name__ == "__main__":
     hero()
     tile("build", "BUILD", TECH, "#ffffff", "13", "projects",
          "Open-source tools and agents: memoratum, Kiln and RingForge.", 3.1, 0)
-    tile("stars", "STARS", STUDIO, "#ffffff", "3", "stars",
-         "Stars on opencode-v2-skills and impact_engine.", 3.35, 1)
+    tile("streak", "STREAK", STUDIO, "#ffffff", str(data["current_streak"]["length"]), "days",
+         "Current contribution streak on GitHub, updated daily.", 3.35, 1)
     tile("ship", "SHIP", LEARN, INK, "29", "repos",
          "Public repositories on GitHub, from tools to experiments.", 3.6, 2)
     activity(data)

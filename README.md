@@ -1,6 +1,6 @@
 <!-- Every card is an animated SVG drawn by scripts/render_readme_cards.py and refreshed daily
      by .github/workflows/update-profile-art.yml. Style copied from AVIVASHISHTA29/AVIVASHISHTA29
-     ("Three Worlds": paper, ink, and one colour per world: BUILD blue, STARS red, SHIP yellow).
+     ("Three Worlds": paper, ink, and one colour per world: BUILD blue, STREAK red, SHIP yellow).
      Spacing is baked into the SVGs, so keep this block free of blank lines and keep the cards in
      a row on one line with no spaces between them.
 -->
@@ -8,7 +8,7 @@
 <a href="https://joeypanchal.dev"><img src="./cards/hero.svg" width="100%" alt="Shubham Panchal. Backend and AI engineer. Backend and AI engineering for production systems, automation, and developer tools." /></a><br>
 <img src="./cards/heatmap.svg" width="100%" alt="Joey's contribution graph, in blue, refreshed daily" /><br>
 <img src="./cards/activity.svg" width="100%" alt="Contributions in the last 12 months, by month, with streak and busiest day" /><br>
-<a href="https://github.com/Joey-1123?tab=repositories"><img src="./cards/build.svg" width="33.333%" alt="BUILD: 13 projects" /></a><a href="https://github.com/Joey-1123?tab=repositories"><img src="./cards/stars.svg" width="33.333%" alt="STARS: 3 stars" /></a><a href="https://github.com/Joey-1123?tab=repositories"><img src="./cards/ship.svg" width="33.333%" alt="SHIP: 29 repos" /></a><br>
+<a href="https://github.com/Joey-1123?tab=repositories"><img src="./cards/build.svg" width="33.333%" alt="BUILD: 13 projects" /></a><a href="https://github.com/Joey-1123?tab=repositories"><img src="./cards/streak.svg" width="33.333%" alt="STREAK: current contribution streak in days" /></a><a href="https://github.com/Joey-1123?tab=repositories"><img src="./cards/ship.svg" width="33.333%" alt="SHIP: 29 repos" /></a><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./cards/title-coding-dark.svg" /><img src="./cards/title-coding-light.svg" width="100%" alt="What I'm coding" /></picture><br>
 <a href="https://github.com/Joey-1123/memoratum"><img src="./cards/repo-memoratum.svg" width="33.333%" alt="memoratum" /></a><a href="https://github.com/Joey-1123/Kiln"><img src="./cards/repo-Kiln.svg" width="33.333%" alt="Kiln" /></a><a href="https://github.com/Joey-1123/opencode-v2-skills"><img src="./cards/repo-opencode-v2-skills.svg" width="33.333%" alt="opencode-v2-skills" /></a>
 </div>
