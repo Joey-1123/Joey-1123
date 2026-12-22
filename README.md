@@ -1,10 +1,18 @@
-<!-- Originally created by Joey-1123 (https://github.com/Joey-1123) -->
-<!-- Inspired by Andrew6rant (https://github.com/Andrew6rant/Andrew6rant) -->
-<!-- Local run: set GH_TOKEN (or ACCESS_TOKEN) then `python update.py`. -->
-<!-- Lines of Code shows attributed lines when GitHub provides contributor stats, else repo-wide. -->
-<a href="https://github.com/Joey-1123">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Joey-1123/Joey-1123/main/dark_mode.svg">
-    <img alt="Joey-1123 GitHub Profile Stats" src="https://raw.githubusercontent.com/Joey-1123/Joey-1123/main/light_mode.svg">
-  </picture>
-</a>
+<!-- Every card is an animated SVG drawn by scripts/render_readme_cards.py and refreshed daily
+     by .github/workflows/update-profile-art.yml. Style copied from AVIVASHISHTA29/AVIVASHISHTA29
+     ("Three Worlds": paper, ink, and one colour per world: BUILD blue, STARS red, SHIP yellow).
+     Spacing is baked into the SVGs, so keep this block free of blank lines and keep the cards in
+     a row on one line with no spaces between them.
+-->
+<div align="center">
+<a href="https://joeypanchal.dev"><img src="./cards/hero.svg" width="100%" alt="Shubham Panchal. Backend and AI engineer. Backend and AI engineering for production systems, automation, and developer tools." /></a><br>
+<img src="./cards/heatmap.svg" width="100%" alt="Joey's contribution graph, in blue, refreshed daily" /><br>
+<img src="./cards/activity.svg" width="100%" alt="Contributions in the last 12 months, by month, with streak and busiest day" /><br>
+<a href="https://github.com/Joey-1123?tab=repositories"><img src="./cards/build.svg" width="33.333%" alt="BUILD: 13 projects" /></a><a href="https://github.com/Joey-1123?tab=repositories"><img src="./cards/stars.svg" width="33.333%" alt="STARS: 3 stars" /></a><a href="https://github.com/Joey-1123?tab=repositories"><img src="./cards/ship.svg" width="33.333%" alt="SHIP: 29 repos" /></a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./cards/title-coding-dark.svg" /><img src="./cards/title-coding-light.svg" width="100%" alt="What I'm coding" /></picture><br>
+<a href="https://github.com/Joey-1123/memoratum"><img src="./cards/repo-memoratum.svg" width="33.333%" alt="memoratum" /></a><a href="https://github.com/Joey-1123/Kiln"><img src="./cards/repo-Kiln.svg" width="33.333%" alt="Kiln" /></a><a href="https://github.com/Joey-1123/opencode-v2-skills"><img src="./cards/repo-opencode-v2-skills.svg" width="33.333%" alt="opencode-v2-skills" /></a>
+</div>
+
+<p align="center">
+<a href="https://joeypanchal.dev">joeypanchal.dev</a> &nbsp;/&nbsp; <a href="https://github.com/Joey-1123">github</a>
+</p>
