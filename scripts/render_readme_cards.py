@@ -18,6 +18,7 @@ import base64
 import datetime
 import json
 import os
+import re
 from html import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -25,6 +26,7 @@ ROOT = os.path.join(HERE, "..")
 DATA = os.path.join(ROOT, "data", "contributions.json")
 OUT = os.path.join(ROOT, "cards")
 FONTS = os.path.join(ROOT, "fonts")
+PORTRAIT = os.path.join(ROOT, "joey-ascii.svg")
 OWNER = "Joey-1123"
 
 # ---- hand-set numbers (from github.com/Joey-1123) ---------------------------
@@ -125,7 +127,7 @@ def svg(w, h, body, fonts, label, extra_css="", left=0, right=0, bottom=BOTTOM):
 def write(name, content):
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, name)
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         f.write(content)
     print(f"wrote cards/{name} ({len(content) // 1024} KB)")
 
@@ -154,23 +156,17 @@ def text_lines(x, y, lines, lh, attrs):
 # ---- 1 · hero -----------------------------------------------------------------
 def hero():
     h = 420
-    term_x, term_y, term_w, term_h = 540, 56, 312, 296
-    prompt = [
-        ("$ whoami", MUTED),
-        ("Shubham Panchal", PAPER),
-        ("$ cat bio.txt", MUTED),
-        ('"ASTs, agents, and', LEARN),
-        ('foolish ambitions."', LEARN),
-        ("$ ls focus/", MUTED),
-        ("backends/  agents/", PAPER),
-        ("dev-tools/", PAPER),
-    ]
-    rows = "".join(
-        f'<text class="f" style="animation-delay:{0.7 + i * 0.12:.2f}s;animation-duration:.4s" '
-        f'x="{term_x + 20}" y="{term_y + 66 + i * 25}" font-family="{MONO}" font-size="12.5" '
-        f'fill="{color}">{escape(line)}</text>'
-        for i, (line, color) in enumerate(prompt)
-    )
+    src = open(PORTRAIT).read()
+    rows = re.findall(r'<text xml:space="preserve"[^>]*\by="([\d.]+)"[^>]*>(.*?)</text>', src, re.S)
+    portrait = []
+    for i, (y, txt) in enumerate(rows):
+        # rows "print" top to bottom like a slow terminal
+        portrait.append(
+            f'<text class="f" style="animation-delay:{0.25 + i * 0.018:.3f}s;animation-duration:.35s" '
+            f'xml:space="preserve" x="20" y="{y}" fill="{INK}" font-size="7.2" '
+            f'textLength="800" lengthAdjust="spacing">{txt}</text>'
+        )
+    s = 0.41
     body = f"""
 <defs>
   <linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="600" y2="0">
@@ -195,14 +191,8 @@ def hero():
   <text x="48" y="396" font-family="{MONO}" font-size="13" fill="{INK}">{escape(SITE)}</text>
   <text class="nu" x="{48 + len(SITE) * 7.8 + 4:.0f}" y="396" font-family="{MONO}" font-size="13" fill="{TECH}">&#8599;</text>
 </g>
-<g class="f" {d(0.65)}>
-  <rect x="{term_x}" y="{term_y}" width="{term_w}" height="{term_h}" rx="12" fill="{INK}"/>
-  <circle cx="{term_x + 18}" cy="{term_y + 18}" r="4" fill="{STUDIO}"/>
-  <circle cx="{term_x + 32}" cy="{term_y + 18}" r="4" fill="{LEARN}"/>
-  <circle cx="{term_x + 46}" cy="{term_y + 18}" r="4" fill="{TECH}"/>
-  <text x="{term_x + term_w - 16}" y="{term_y + 22}" text-anchor="end" font-family="{MONO}" font-size="10" fill="{MUTED}">shubham@github: ~$</text>
-  <line x1="{term_x}" y1="{term_y + 36}" x2="{term_x + term_w}" y2="{term_y + 36}" stroke="#2a2a2c"/>
-  {rows}
+<g transform="translate(520 46) scale({s}) translate(-20 -37)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  {''.join(portrait)}
 </g>
 """
     write("hero.svg", svg(W, h, body, ["serif", "serif-i", "sans", "mono"],
