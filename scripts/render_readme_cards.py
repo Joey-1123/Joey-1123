@@ -6,7 +6,8 @@ Style copied from Avi Vashishta's profile (github.com/AVIVASHISHTA29/AVIVASHISHT
 "Three Worlds" (paper, ink, and one colour per world: BUILD blue, STREAK red, SHIP yellow;
 Instrument Serif, Geist, Geist Mono).
 
-Every card is a standalone SVG shown through <img>, so it can only use what GitHub
+Every card is a standalone SVG shown through <img> (wrapped in <picture> with a
+-dark.svg twin for prefers-color-scheme: dark), so it can only use what GitHub
 allows there: inline CSS animations, SMIL and fonts embedded as data URIs (no JS,
 no external requests). Fonts are subset WOFFs in fonts/ (SIL OFL).
 
@@ -32,15 +33,53 @@ FONTS = os.path.join(ROOT, "fonts")
 PORTRAIT = os.path.join(ROOT, "joey-ascii.svg")
 
 # ---- brand tokens -----------------------------------------------------------
-PAPER = "#f3f3f1"
-PAPER_DEEP = "#e2e2de"
-INK = "#111111"
-INK_SOFT = "#3a3a3c"
-MUTED = "#6e6e73"
-RULE = "#dcdcd7"
-TECH = "#2f55ff"
-STUDIO = "#ef3b2d"
-LEARN = "#ffc81a"
+# "Three Worlds" palette in light and dark (GitHub's prefers-color-scheme).
+# Every card except the coloured world tiles gets a -dark.svg twin.
+PALETTE = {
+    "light": {
+        "PAPER": "#f3f3f1",
+        "PAPER_DEEP": "#e2e2de",
+        "INK": "#111111",
+        "INK_SOFT": "#3a3a3c",
+        "MUTED": "#6e6e73",
+        "RULE": "#dcdcd7",
+        "TECH": "#2f55ff",
+        "STUDIO": "#ef3b2d",
+        "LEARN": "#ffc81a",
+        "BAR_DIM": "#c9c9c4",
+        "BLUE": ["#e2e2de", "#c8d3ff", "#94a8ff", "#6280ff", "#2f55ff", "#1a3be0"],
+    },
+    "dark": {
+        "PAPER": "#17181b",
+        "PAPER_DEEP": "#24262b",
+        "INK": "#f2f2ef",
+        "INK_SOFT": "#c9c9cf",
+        "MUTED": "#8b8b93",
+        "RULE": "#2e2f35",
+        "TECH": "#6d8bff",
+        "STUDIO": "#ff5a4d",
+        "LEARN": "#ffd23f",
+        "BAR_DIM": "#4a4d55",
+        "BLUE": ["#24262b", "#1e2a5c", "#2a3f9e", "#3d5cf0", "#6d8bff", "#b8c6ff"],
+    },
+}
+THEME = "light"
+
+
+def set_theme(name):
+    global THEME, PAPER, PAPER_DEEP, INK, INK_SOFT, MUTED, RULE
+    global TECH, STUDIO, LEARN, BAR_DIM, BLUE
+    THEME = name
+    p = PALETTE[name]
+    PAPER, PAPER_DEEP, INK, INK_SOFT, MUTED, RULE = (
+        p["PAPER"], p["PAPER_DEEP"], p["INK"], p["INK_SOFT"], p["MUTED"], p["RULE"]
+    )
+    TECH, STUDIO, LEARN, BAR_DIM, BLUE = (
+        p["TECH"], p["STUDIO"], p["LEARN"], p["BAR_DIM"], p["BLUE"]
+    )
+
+
+set_theme("light")
 W = 880  # full card width, GitHub's README column at 100%
 
 SERIF = "'Instrument Serif', Georgia, serif"
@@ -119,6 +158,8 @@ def svg(w, h, body, fonts, label, extra_css="", left=0, right=0, bottom=BOTTOM):
 
 
 def write(name, content):
+    if THEME == "dark" and not name.startswith("title-"):
+        name = name[:-4] + "-dark.svg"
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, name)
     with open(path, "w", encoding="utf-8") as f:
@@ -268,7 +309,7 @@ def activity(data):
         is_best = m is best
         bh = max(4, round(m["total"] / top * maxh))
         x = x0 + i * (bw + gap)
-        fill = TECH if is_best else ("#c9c9c4" if partial else INK)
+        fill = TECH if is_best else (BAR_DIM if partial else INK)
         label = datetime.date.fromisoformat(m["month"] + "-01").strftime("%b")
         bars.append(
             f'<rect class="g" style="animation-delay:{2.2 + i * 0.07:.2f}s" x="{x:.1f}" y="{base - bh}" '
@@ -313,7 +354,6 @@ def activity(data):
 
 # ---- 4 · repo cards -----------------------------------------------------------
 REPO_W, REPO_H = 880 / 3 - 8, 176
-REPO_COLORS = [TECH, STUDIO, LEARN]
 
 
 def fit_desc(desc, max_lines=3, width=34):
@@ -362,7 +402,6 @@ def section_title(text, italic, theme):
 
 
 # ---- 5 · blue contribution graph -----------------------------------------------
-BLUE = [PAPER_DEEP, "#c8d3ff", "#94a8ff", "#6280ff", TECH, "#1a3be0"]
 
 
 def level_for(c):
@@ -455,23 +494,29 @@ if __name__ == "__main__":
         data = json.load(f)
     with open(PROFILE, encoding="utf-8") as f:
         profile = json.load(f)
+    with open(QUOTES, encoding="utf-8") as f:
+        quotes = json.load(f)
+    quote = None
+    if quotes:
+        day = datetime.datetime.now(datetime.timezone.utc).date().toordinal()
+        quote = quotes[day % len(quotes)]
 
-    hero(profile)
-    repo_names = [r["name"] for r in profile["repos"]]
+    set_theme("light")
     tile("build", "BUILD", TECH, "#ffffff", str(profile["build_count"]), "projects",
-         f"Tools and agents: {join_names(repo_names)}.", 3.1, 0)
+         f"Tools and agents: {join_names([r['name'] for r in profile['repos']])}.", 3.1, 0)
     tile("streak", "STREAK", STUDIO, "#ffffff", str(data["current_streak"]["length"]), "days",
          "Current contribution streak on GitHub, updated daily.", 3.35, 1)
     tile("ship", "SHIP", LEARN, INK, str(profile["ship_count"]), "repos",
          "Public repositories on GitHub, from tools to experiments.", 3.6, 2)
-    activity(data)
-    for i, repo in enumerate(profile["repos"]):
-        repo_card(i, repo, REPO_COLORS[i % len(REPO_COLORS)])
     section_title("What I'm", "coding", "dark")
     section_title("What I'm", "coding", "light")
-    heatmap(data)
-    with open(QUOTES, encoding="utf-8") as f:
-        quotes = json.load(f)
-    if quotes:
-        day = datetime.datetime.now(datetime.timezone.utc).date().toordinal()
-        quote_card(quotes[day % len(quotes)])
+
+    for theme in ("light", "dark"):
+        set_theme(theme)
+        hero(profile)
+        activity(data)
+        for i, repo in enumerate(profile["repos"]):
+            repo_card(i, repo, [TECH, STUDIO, LEARN][i % 3])
+        heatmap(data)
+        if quote:
+            quote_card(quote)

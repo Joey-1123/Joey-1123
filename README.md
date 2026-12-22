@@ -5,13 +5,13 @@
      a row on one line with no spaces between them.
 -->
 <div align="center">
-<a href="https://joeypanchal.dev"><img src="./cards/hero.svg" width="100%" alt="Shubham Panchal. Backend and AI engineer. Backend and AI engineering for production systems, automation, and developer tools." /></a><br>
-<img src="./cards/heatmap.svg" width="100%" alt="Joey's contribution graph, in blue, refreshed daily" /><br>
-<img src="./cards/activity.svg" width="100%" alt="Contributions in the last 12 months, by month, with streak and busiest day" /><br>
+<a href="https://joeypanchal.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/hero-dark.svg" /><img src="./cards/hero.svg" width="100%" alt="Shubham Panchal. Backend and AI engineer. Backend and AI engineering for production systems, automation, and developer tools." /></picture></a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./cards/heatmap-dark.svg" /><img src="./cards/heatmap.svg" width="100%" alt="Joey's contribution graph, in blue, refreshed daily" /></picture><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./cards/activity-dark.svg" /><img src="./cards/activity.svg" width="100%" alt="Contributions in the last 12 months, by month, with streak and busiest day" /></picture><br>
 <a href="https://github.com/Joey-1123?tab=repositories"><img src="./cards/build.svg" width="33.333%" alt="BUILD: open-source projects" /></a><a href="https://github.com/Joey-1123?tab=repositories"><img src="./cards/streak.svg" width="33.333%" alt="STREAK: current contribution streak in days" /></a><a href="https://github.com/Joey-1123?tab=repositories"><img src="./cards/ship.svg" width="33.333%" alt="SHIP: public repositories" /></a><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./cards/title-coding-dark.svg" /><img src="./cards/title-coding-light.svg" width="100%" alt="What I'm coding" /></picture><br>
-<a href="https://github.com/Joey-1123/memoratum"><img src="./cards/repo-memoratum.svg" width="33.333%" alt="memoratum" /></a><a href="https://github.com/Joey-1123/Kiln"><img src="./cards/repo-Kiln.svg" width="33.333%" alt="Kiln" /></a><a href="https://github.com/Joey-1123/impact_engine"><img src="./cards/repo-impact_engine.svg" width="33.333%" alt="impact_engine" /></a><br>
-<img src="./cards/quote.svg" width="100%" alt="Words to live by: daily Stoic and philosophy quote" />
+<a href="https://github.com/Joey-1123/memoratum"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/repo-memoratum-dark.svg" /><img src="./cards/repo-memoratum.svg" width="33.333%" alt="memoratum" /></picture></a><a href="https://github.com/Joey-1123/Kiln"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/repo-Kiln-dark.svg" /><img src="./cards/repo-Kiln.svg" width="33.333%" alt="Kiln" /></picture></a><a href="https://github.com/Joey-1123/impact_engine"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/repo-impact_engine-dark.svg" /><img src="./cards/repo-impact_engine.svg" width="33.333%" alt="impact_engine" /></picture></a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./cards/quote-dark.svg?v=2" /><img src="./cards/quote.svg?v=2" width="100%" alt="Words to live by: daily Stoic and philosophy quote" /></picture>
 </div>
 
 <p align="center">
