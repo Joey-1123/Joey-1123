@@ -33,7 +33,7 @@
   <text x="66" y="48" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1" fill="#6e6e73">WORDS TO LIVE BY</text>
 </g>
 <text class="f" style="animation-delay:0.15s" x="38" y="172" font-family="'Instrument Serif', Georgia, serif" font-size="150" fill="#2f55ff">"</text>
-<text class="r" style="animation-delay:0.30s" x="118" y="132" font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-size="29" fill="#111111">The unexamined life is not worth living.</text>
+<text class="r" style="animation-delay:0.30s" x="118" y="132" font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-size="29" fill="#111111">The unexamined life is not worth living.&quot;</text>
 <g class="f" style="animation-delay:1.00s">
   <line x1="118" y1="204" x2="146" y2="204" stroke="#2f55ff" stroke-width="2"/>
   <text x="156" y="209" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#6e6e73">Socrates</text>

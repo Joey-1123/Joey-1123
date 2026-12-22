@@ -422,7 +422,7 @@ def quote_card(quote):
     start_y = 132 - (len(lines) - 1) * 15
     quote_svg = "".join(
         f'<text class="r" {d(0.3 + i * 0.12)} x="118" y="{start_y + i * 34}" font-family="{SERIF}" '
-        f'font-style="italic" font-size="29" fill="{INK}">{escape(line)}</text>'
+        f'font-style="italic" font-size="29" fill="{INK}">{escape(line + (chr(34) if i == len(lines) - 1 else ""))}</text>'
         for i, line in enumerate(lines)
     )
     body = f"""
