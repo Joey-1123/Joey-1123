@@ -457,11 +457,11 @@ def heatmap(data):
 # ---- 6 · daily quote ------------------------------------------------------------
 def quote_card(quote):
     h = 236
-    lines = wrap(quote["text"], 52)[:3]
+    lines = wrap(quote["text"], 48)[:3]
     start_y = 132 - (len(lines) - 1) * 15
     quote_svg = "".join(
         f'<text class="r" {d(0.3 + i * 0.12)} x="118" y="{start_y + i * 34}" font-family="{SERIF}" '
-        f'font-style="italic" font-size="29" fill="{INK}">{escape(line + (chr(34) if i == len(lines) - 1 else ""))}</text>'
+        f'font-style="italic" font-size="29" fill="{INK}">{escape(line)}</text>'
         for i, line in enumerate(lines)
     )
     body = f"""
@@ -472,6 +472,7 @@ def quote_card(quote):
 </g>
 <text class="f" {d(0.15)} x="38" y="172" font-family="{SERIF}" font-size="150" fill="{TECH}">"</text>
 {quote_svg}
+<text class="f" {d(0.3 + len(lines) * 0.12)} x="{W - 42}" y="172" text-anchor="end" font-family="{SERIF}" font-size="150" fill="{TECH}">"</text>
 <g class="f" {d(1.0)}>
   <line x1="118" y1="204" x2="146" y2="204" stroke="{TECH}" stroke-width="2"/>
   <text x="156" y="209" font-family="{MONO}" font-size="13" fill="{MUTED}">{escape(quote["author"])}</text>
