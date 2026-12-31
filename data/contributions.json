@@ -1,22 +1,22 @@
 {
   "username": "Joey-1123",
-  "generated_at": "2026-12-30T14:29:46Z",
+  "generated_at": "2026-12-31T14:41:22Z",
   "range": {
     "start": "2025-12-28",
+    "end": "2026-12-31"
+  },
+  "total_contributions": 7472,
+  "active_days": 240,
+  "avg_per_active_day": 31.1,
+  "current_streak": {
+    "length": 218,
+    "start": "2026-05-27",
     "end": "2026-12-30"
   },
-  "total_contributions": 7471,
-  "active_days": 239,
-  "avg_per_active_day": 31.3,
-  "current_streak": {
-    "length": 217,
-    "start": "2026-05-27",
-    "end": "2026-12-29"
-  },
   "longest_streak": {
-    "length": 217,
+    "length": 218,
     "start": "2026-05-27",
-    "end": "2026-12-29"
+    "end": "2026-12-30"
   },
   "best_day": {
     "date": "2026-11-05",
@@ -73,7 +73,7 @@
     },
     {
       "month": "2026-12",
-      "total": 979
+      "total": 980
     }
   ],
   "days": [
@@ -1914,6 +1914,11 @@
     },
     {
       "date": "2026-12-30",
+      "count": 1,
+      "level": 1
+    },
+    {
+      "date": "2026-12-31",
       "count": 0,
       "level": 0
     }
